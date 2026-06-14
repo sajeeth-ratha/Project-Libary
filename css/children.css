@@ -1,0 +1,22 @@
+.page-bg {
+  background: #eef2f6;
+}
+.crumb {
+  color: #58675d;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.lead {
+  color: #4c5d53;
+  margin-top: 0;
+}
+.kid-card {
+  padding: 1rem;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f7fcf9, #fff);
+  border: 1px solid #d8e2ef;
+  transition: transform 0.2s ease;
+}
+.kid-card:hover {
+  transform: translateY(-4px);
+}

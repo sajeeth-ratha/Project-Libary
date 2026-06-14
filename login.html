@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | City Center Public Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body, html {
+      min-height: 100%;
+      margin: 0;
+      background:
+        radial-gradient(circle at 18% 16%, rgba(39, 86, 160, 0.18), transparent 45%),
+        radial-gradient(circle at 86% 8%, rgba(16, 55, 120, 0.14), transparent 35%),
+        linear-gradient(180deg, #edf3fc 0%, #e6eefb 100%);
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .login-wrapper {
+      display: flex;
+      min-height: calc(100vh - 170px);
+      flex: 1;
+      overflow: hidden;
+    }
+    
+    .login-image {
+      flex: 1;
+      background: linear-gradient(rgba(17, 47, 95, 0.58), rgba(19, 58, 120, 0.72)), url('https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&q=80&w=1200') center/cover no-repeat;
+      display: none;
+    }
+    
+    @media (min-width: 992px) {
+      .login-image {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 4rem;
+        color: white;
+        border-right: 1px solid rgba(255,255,255,0.22);
+      }
+    }
+    
+    .login-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2.25rem 2rem;
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 18px;
+      padding: 2.25rem;
+      box-shadow: 0 20px 44px rgba(8, 34, 78, 0.16);
+      border: 1px solid rgba(206,221,243,0.9);
+      transform: translateY(0);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      animation: floatIn 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes floatIn {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    
+    .form-control {
+      background-color: #f7faff;
+      border: 2px solid transparent;
+      padding: 0.875rem 1rem;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+    
+    .form-control:focus {
+      background-color: #fff;
+      border-color: #24559e;
+      box-shadow: 0 0 0 4px rgba(36, 85, 158, 0.12);
+    }
+    
+    .btn-login {
+      background: linear-gradient(135deg, #1c4d93, #143c76);
+      border: none;
+      color: white;
+      padding: 1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(17, 56, 112, 0.24);
+      color: white;
+    }
+    
+    .btn-login::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(rgba(255,255,255,0.2), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .btn-login:hover::after {
+      opacity: 1;
+    }
+    
+    .back-btn {
+      position: absolute;
+      top: 2rem;
+      left: 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-700);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    
+    .back-btn:hover {
+      color: #1c4d93;
+    }
+    
+    .tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid #d7e2f2;
+      padding-bottom: 0.5rem;
+    }
+    
+    .tab {
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-700);
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      position: relative;
+      transition: color 0.3s;
+    }
+    
+    .tab.active {
+      color: #1c4d93;
+    }
+    
+    .tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -0.6rem;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #1c4d93;
+      border-radius: 3px;
+    }
+    .login-content .h3 { color: #123d75; letter-spacing: -0.02em; }
+    .form-label { color: #3f5f88 !important; font-weight: 600 !important; }
+    @media (max-width: 576px) {
+      .login-content { padding: 1.4rem 1rem; }
+      .glass-card { padding: 1.35rem; border-radius: 14px; }
+      .tab { font-size: .95rem; padding: .45rem .62rem; }
+      .tabs { gap: .25rem; }
+    }
+    
+    .toggle-content {
+      display: none;
+      animation: fadeIn 0.4s ease-out;
+    }
+    
+    .toggle-content.active {
+      display: block;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header sticky-top">
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+      <a href="index.html" class="navbar-brand d-flex align-items-center gap-2">
+        <img class="brand-logo" src="images/logo/library-logo.webp" alt="City Center Public Library logo" style="height:40px; width:auto; object-fit:contain;">
+      </a>
+      <button class="navbar-toggler" type="button"  data-bs-target="#nav-menu" aria-controls="nav-menu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav-menu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-medium align-items-center gap-2">
+          <li class="nav-item"><a class="nav-link text-dark" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="catalog.html">Catalog</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="reservation.html">Reservations</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="events.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="contact.html">Contact Us</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-primary rounded-pill px-4 " href="login.html">My Account</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+  <div class="login-wrapper">
+    <div class="login-image">
+      <h2 class="display-4 fw-bold mb-3">Welcome to your<br>digital library.</h2>
+      <p class="fs-5 text-white-75">Access thousands of books, audiobooks, and premium resources directly from your dashboard.</p>
+    </div>
+    
+    <div class="login-content">
+      <a href="index.html" class="back-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        Back to Home
+      </a>
+      
+      <div class="glass-card">
+        <div class="text-center mb-4">
+          <img src="images/logo/library-logo.webp" alt="Library Logo" style="height: 50px; margin-bottom: 1rem;">
+          <h1 class="h3 fw-bold">My Account</h1>
+        </div>
+        
+        <div class="tabs">
+          <button class="tab active" onclick="switchTab('login')" type="button">Sign In</button>
+          <button class="tab" onclick="switchTab('register')" type="button">Create Account</button>
+        </div>
+        
+        <div id="login-form" class="toggle-content active">
+          <form onsubmit="handleAuth(event)">
+            <div class="mb-3">
+              <label class="form-label fw-medium text-secondary">Email address</label>
+              <input type="email" class="form-control" placeholder="name@example.com" required>
+            </div>
+            <div class="mb-4">
+              <div class="d-flex justify-content-between align-items-center">
+                <label class="form-label fw-medium text-secondary mb-0">Password</label>
+                <a href="#" class="text-decoration-none text-muted small hover-primary">Forgot password?</a>
+              </div>
+              <input type="password" class="form-control mt-2" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-login w-100 d-flex align-items-center justify-content-center gap-2">
+              Sign In
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </form>
+        </div>
+        
+        <div id="register-form" class="toggle-content">
+          <form onsubmit="handleAuth(event)">
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label fw-medium text-secondary">First name</label>
+                <input type="text" class="form-control" placeholder="Jane" required>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label fw-medium text-secondary">Last name</label>
+                <input type="text" class="form-control" placeholder="Doe" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-medium text-secondary">Email address</label>
+              <input type="email" class="form-control" placeholder="name@example.com" required>
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-medium text-secondary">Password</label>
+              <input type="password" class="form-control" placeholder="Create a password" required>
+            </div>
+            <button type="submit" class="btn btn-login w-100 d-flex align-items-center justify-content-center gap-2">
+              Create Account
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </form>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer text-light pt-5">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-4 col-md-6 pe-lg-5">
+        <div class="d-flex align-items-center gap-2 mb-4">
+          <img class="brand-logo" src="images/logo/library-logo.webp" alt="City Center Public Library logo" style="height:40px; width:auto; object-fit:contain; filter: brightness(0) invert(1);">
+          <span class="fw-bold fs-5 text-white">City Center Library</span>
+        </div>
+        <p class="text-white-50 mb-4" style="line-height: 1.8;">We are dedicated to inspiring reads and lifelong learning through welcoming spaces, trusted resources, and community connections.</p>
+        <div class="d-flex gap-3">
+          <a href="#" class="social-icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+          <a href="#" class="social-icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+          <a href="#" class="social-icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          <li><a href="catalog.html" class="footer-link">Catalog</a></li>
+          <li><a href="children.html" class="footer-link">Children's Section</a></li>
+          <li><a href="events.html" class="footer-link">Events</a></li>
+          <li><a href="gallery.html" class="footer-link">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <h3 class="footer-heading">Services</h3>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          <li><a href="reservation.html" class="footer-link">Reserve a Book</a></li>
+          <li><a href="login.html" class="footer-link">My Account</a></li>
+          <li><a href="contact.html" class="footer-link">Support</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-12">
+        <h3 class="footer-heading">Stay Updated</h3>
+        <p class="text-white-50 mb-3">Subscribe to our newsletter for the latest book releases, events, and community news.</p>
+        <form class="d-flex align-items-center gap-2" action="#" method="post">
+          <div class="position-relative flex-grow-1">
+            <input type="email" class="form-control footer-glass-input pe-5" placeholder="Email" required style="height: 42px; border-radius: 6px; font-weight: 400; font-size: 0.95rem;">
+            <svg class="position-absolute top-50 translate-middle-y" style="right: 12px; color: rgba(255,255,255,0.4);" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          </div>
+          <button class="btn btn-primary fw-medium border-0 d-flex align-items-center justify-content-center gap-2" type="submit" style="height: 42px; border-radius: 6px; background: #ffffff; color: #0A192F; padding: 0 1.25rem; font-size: 0.95rem; white-space: nowrap;">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom-bar d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <p class="mb-0 text-white-50 small">&copy; 2026 City Center Public Library. All rights reserved.</p>
+      <div class="d-flex gap-4">
+        <a href="#" class="text-white-50 small text-decoration-none" style="transition: color .2s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Privacy Policy</a>
+        <a href="#" class="text-white-50 small text-decoration-none" style="transition: color .2s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.toggle-content').forEach(c => c.classList.remove('active'));
+      
+      if(tabId === 'login') {
+        document.querySelectorAll('.tab')[0].classList.add('active');
+        document.getElementById('login-form').classList.add('active');
+      } else {
+        document.querySelectorAll('.tab')[1].classList.add('active');
+        document.getElementById('register-form').classList.add('active');
+      }
+    }
+    
+    function handleAuth(event) {
+      event.preventDefault();
+
+      const form = event.target;
+      const fields = Array.from(form.querySelectorAll('input'));
+      const hasEmpty = fields.some((input) => !input.value.trim());
+      const btn = form.querySelector('button[type="submit"]');
+      const originalText = btn.innerHTML;
+
+      if (hasEmpty) {
+        alert('Please fill in all fields.');
+        return;
+      }
+
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Logging in...';
+      btn.disabled = true;
+
+      const emailInput = form.querySelector('input[type="email"]');
+      const nameInput = form.querySelector('input[type="text"]');
+      const profileName = nameInput ? `${nameInput.value.trim()} ${form.querySelectorAll('input[type=\"text\"]')[1]?.value?.trim() || ''}`.trim() : 'Library Member';
+      localStorage.setItem('libraryUserEmail', emailInput ? emailInput.value.trim() : '');
+      localStorage.setItem('libraryUserName', profileName);
+      localStorage.setItem('libraryLoggedIn', 'true');
+
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 700);
+    }
+  </script>
+<script src="js/main.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmxc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

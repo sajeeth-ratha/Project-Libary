@@ -1,0 +1,421 @@
+        <section class='col-lg-9 d-flex flex-column gap-4'>
+          <!-- TAB: OVERVIEW -->
+          <div id="tab-overview" class="dashboard-tab active">
+            <div class='row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 mb-4'>
+              <article class='stat-card'>
+                <div class="stat-icon-wrapper s1-icon"><i data-lucide="book-copy" style="width:20px;height:20px;"></i></div>
+                <h2 id='loan-count'>2</h2>
+                <p>Borrowed Books</p>
+                <small>View all <i data-lucide="arrow-right" style="width:14px;"></i></small>
+              </article>
+              <article class='stat-card'>
+                <div class="stat-icon-wrapper s2-icon"><i data-lucide="bookmark-plus" style="width:20px;height:20px;"></i></div>
+                <h2 id='reserved-count'>2</h2>
+                <p>Reservations</p>
+                <small>View all <i data-lucide="arrow-right" style="width:14px;"></i></small>
+              </article>
+              <article class='stat-card'>
+                <div class="stat-icon-wrapper s3-icon"><i data-lucide="calendar-clock" style="width:20px;height:20px;"></i></div>
+                <h2 id='due-count'>1</h2>
+                <p>Items Due Soon</p>
+                <small>View all <i data-lucide="arrow-right" style="width:14px;"></i></small>
+              </article>
+              <article class='stat-card'>
+                <div class="stat-icon-wrapper s4-icon"><i data-lucide="circle-dollar-sign" style="width:20px;height:20px;"></i></div>
+                <h2 id='fees'>$0.00</h2>
+                <p>Outstanding Fines</p>
+                <small>View details <i data-lucide="arrow-right" style="width:14px;"></i></small>
+              </article>
+            </div>
+
+            <div class='row gy-4'>
+              <div class="col-lg-6">
+                <article class='clean-card panel h-100'>
+                  <div class='panel-head'>
+                    <h3>Currently Borrowed</h3>
+                    <a href='#' class="view-all-link" data-target="Borrowed Books">View All</a>
+                  </div>
+                <div class='item-list'>
+                  <div class='item'>
+                    <img src='images/books/real/nightbooks.webp' alt='book'>
+                    <div class='item-info'>
+                      <strong>The Midnight Library</strong>
+                      <p>Matt Haig</p>
+                      <small>Borrowed: May 10, 2025</small>
+                    </div>
+                    <div class='item-side'>
+                      <div class="status-text danger">Due May 24</div>
+                      <button type='button' class="btn btn-sm btn-outline-primary">Renew</button>
+                    </div>
+                  </div>
+                  <div class='item'>
+                    <img src='images/books/real/educated.webp' alt='book'>
+                    <div class='item-info'>
+                      <strong>Educated</strong>
+                      <p>Tara Westover</p>
+                      <small>Borrowed: May 12, 2025</small>
+                    </div>
+                    <div class='item-side'>
+                      <div class="status-text warning">Due May 25</div>
+                      <button type='button' class="btn btn-sm btn-outline-primary">Renew</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-lg-6">
+                <article class='clean-card panel h-100'>
+                  <div class='panel-head'>
+                    <h3>Current Reservations</h3>
+                    <a href='#' class="view-all-link" data-target="Reservations">View All</a>
+                  </div>
+                <div class='item-list'>
+                  <div class='item'>
+                    <img src='images/books/real/great-gatsby.webp' alt='book'>
+                    <div class='item-info'>
+                      <strong>The Great Gatsby</strong>
+                      <p>F. Scott Fitzgerald</p>
+                      <small>Pick up by: May 20, 2025</small>
+                    </div>
+                    <div class='item-side'>
+                      <div class="status-text">Position 2</div>
+                      <button type='button' class="btn btn-sm btn-outline-danger">Cancel</button>
+                    </div>
+                  </div>
+                  <div class='item'>
+                    <img src='images/books/real/harry-potter-7.webp' alt='book'>
+                    <div class='item-info'>
+                      <strong>Deathly Hallows</strong>
+                      <p>J. K. Rowling</p>
+                      <small>Pick up by: May 24, 2025</small>
+                    </div>
+                    <div class='item-side'>
+                      <div class="status-text">Position 1</div>
+                      <button type='button' class="btn btn-sm btn-outline-danger">Cancel</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-lg-6">
+                <article class='clean-card panel h-100'>
+                  <div class='panel-head'>
+                    <h3>My Wishlist</h3>
+                    <a href='#' class="view-all-link" data-target="Wishlist">View All</a>
+                  </div>
+                <div class='item-list'>
+                  <div class='item'>
+                    <img src='images/books/real/sin-eater.webp' alt='book' onerror="this.src='images/books/book-1.svg'">
+                    <div class='item-info'>
+                      <strong>Sin Eater</strong>
+                      <p>Megan Campisi</p>
+                      <small>Added: May 18, 2025</small>
+                    </div>
+                    <div class='item-side'>
+                      <div class="status-text">Available</div>
+                      <button type='button' class="btn btn-sm btn-outline-primary">Reserve</button>
+                    </div>
+                  </div>
+                  <div class='item'>
+                    <img src='images/books/real/flashlight.webp' alt='book' onerror="this.src='images/books/book-2.svg'">
+                    <div class='item-info'>
+                      <strong>Flashlight</strong>
+                      <p>Susan Choi</p>
+                      <small>Added: May 15, 2025</small>
+                    </div>
+                    <div class='item-side'>
+                      <div class="status-text warning">Waitlist</div>
+                      <button type='button' class="btn btn-sm btn-outline-primary">Join Queue</button>
+                    </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-lg-6">
+                <article class='clean-card notif-panel h-100'>
+                  <h3><i data-lucide="bell" style="width:18px;height:18px;"></i> Notifications</h3>
+                <ul>
+                  <li><strong>Library Closure</strong><span>The library will be closed on May 26 for Memorial Day.</span></li>
+                  <li><strong>Event Reminder</strong><span>Author Talk: Local Voices is coming up on May 18.</span></li>
+                  <li><strong>New Book Available</strong><span>Your requested title is now available for pickup.</span></li>
+                </ul>
+                </article>
+              </div>
+            </div>
+
+            <article class='clean-card cta-panel d-flex flex-column flex-md-row align-items-md-center justify-content-between p-4 p-md-5 mt-4'>
+              <div class="cta-content mb-3 mb-md-0">
+                <h3 class="mb-2">Access Our Digital Library</h3>
+                <p class="mb-0">Explore thousands of e-books, audiobooks, and digital magazines from anywhere.</p>
+              </div>
+              <a class='btn btn-light fw-bold text-nowrap shadow-sm' href='catalog.html'>Explore Now <i data-lucide="arrow-right" style="width:16px;"></i></a>
+            </article>
+          </div>
+
+          <!-- TAB: BORROWED BOOKS -->
+          <div id="tab-borrowed" class="dashboard-tab" style="display:none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h2 class="h4 fw-bold mb-0">Borrowed Books</h2>
+              <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">2 Items Currently Borrowed</span>
+            </div>
+            <article class="clean-card panel">
+              <div class="item-list">
+                <div class='item'>
+                  <img src='images/books/real/nightbooks.webp' alt='book'>
+                  <div class='item-info'>
+                    <strong>The Midnight Library</strong>
+                    <p>Matt Haig</p>
+                    <small>Borrowed: May 10, 2025</small>
+                  </div>
+                  <div class='item-side'>
+                    <div class="status-text danger">Due May 24</div>
+                    <button type='button' class="btn btn-sm btn-outline-primary">Renew</button>
+                  </div>
+                </div>
+                <div class='item'>
+                  <img src='images/books/real/educated.webp' alt='book'>
+                  <div class='item-info'>
+                    <strong>Educated</strong>
+                    <p>Tara Westover</p>
+                    <small>Borrowed: May 12, 2025</small>
+                  </div>
+                  <div class='item-side'>
+                    <div class="status-text warning">Due May 25</div>
+                    <button type='button' class="btn btn-sm btn-outline-primary">Renew</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- TAB: RESERVATIONS -->
+          <div id="tab-reservations" class="dashboard-tab" style="display:none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h2 class="h4 fw-bold mb-0">Reservations</h2>
+              <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">2 Active Reservations</span>
+            </div>
+            <article class="clean-card panel">
+              <div class="item-list">
+                <div class='item'>
+                  <img src='images/books/real/great-gatsby.webp' alt='book'>
+                  <div class='item-info'>
+                    <strong>The Great Gatsby</strong>
+                    <p>F. Scott Fitzgerald</p>
+                    <small>Pick up by: May 20, 2025</small>
+                  </div>
+                  <div class='item-side'>
+                    <div class="status-text">Position 2</div>
+                    <button type='button' class="btn btn-sm btn-outline-danger">Cancel</button>
+                  </div>
+                </div>
+                <div class='item'>
+                  <img src='images/books/real/harry-potter-7.webp' alt='book'>
+                  <div class='item-info'>
+                    <strong>Deathly Hallows</strong>
+                    <p>J. K. Rowling</p>
+                    <small>Pick up by: May 24, 2025</small>
+                  </div>
+                  <div class='item-side'>
+                    <div class="status-text">Position 1</div>
+                    <button type='button' class="btn btn-sm btn-outline-danger">Cancel</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- TAB: DUE DATES -->
+          <div id="tab-due" class="dashboard-tab" style="display:none;">
+            <h2 class="h4 fw-bold mb-4">Due Dates</h2>
+            <article class="clean-card p-5 text-center">
+              <div class="d-inline-flex align-items-center justify-content-center bg-primary-subtle rounded-circle mb-3" style="width: 80px; height: 80px; color: var(--accent);">
+                <i data-lucide="calendar-check" style="width:40px;height:40px;"></i>
+              </div>
+              <h5 class="fw-bold text-dark mb-2">You're all caught up!</h5>
+              <p class="text-muted mb-0">You have no items due in the next 7 days.</p>
+            </article>
+          </div>
+
+          <!-- TAB: WISHLIST -->
+          <div id="tab-wishlist" class="dashboard-tab" style="display:none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h2 class="h4 fw-bold mb-0">My Wishlist</h2>
+            </div>
+            <article class="clean-card panel">
+              <div class="item-list">
+                <div class='item'>
+                  <img src='images/books/real/sin-eater.webp' alt='book' onerror="this.src='images/books/book-1.svg'">
+                  <div class='item-info'>
+                    <strong>Sin Eater</strong>
+                    <p>Megan Campisi</p>
+                    <small>Added: May 18, 2025</small>
+                  </div>
+                  <div class='item-side'>
+                    <div class="status-text">Available</div>
+                    <button type='button' class="btn btn-sm btn-outline-primary">Reserve</button>
+                  </div>
+                </div>
+                <div class='item'>
+                  <img src='images/books/real/flashlight.webp' alt='book' onerror="this.src='images/books/book-2.svg'">
+                  <div class='item-info'>
+                    <strong>Flashlight</strong>
+                    <p>Susan Choi</p>
+                    <small>Added: May 15, 2025</small>
+                  </div>
+                  <div class='item-side'>
+                    <div class="status-text warning">Waitlist</div>
+                    <button type='button' class="btn btn-sm btn-outline-primary">Join Queue</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- TAB: HISTORY -->
+          <div id="tab-history" class="dashboard-tab" style="display:none;">
+            <h2 class="h4 fw-bold mb-4">Reading History</h2>
+            <article class="clean-card panel">
+              <div class="item-list" style="opacity: 0.85;">
+                <div class='item'>
+                  <img src='images/books/real/forgotten-on-sunday.webp' alt='book' onerror="this.src='images/books/book-3.svg'">
+                  <div class='item-info'>
+                    <strong>Forgotten on Sunday</strong>
+                    <p>Valerie Perrin</p>
+                    <small>Returned: April 15, 2025</small>
+                  </div>
+                  <div class='item-side'>
+                    <div class="status-text text-success d-flex align-items-center gap-1"><i data-lucide="check-circle" style="width:14px;height:14px;"></i> Completed</div>
+                    <button type='button' class="btn btn-sm btn-outline-primary mt-2">Borrow Again</button>
+                  </div>
+                </div>
+                <div class='item'>
+                  <img src='images/books/real/beyond-ocean-door.webp' alt='book' onerror="this.src='images/books/book-4.svg'">
+                  <div class='item-info'>
+                    <strong>Beyond the Ocean Door</strong>
+                    <p>Amisha Sathi</p>
+                    <small>Returned: March 22, 2025</small>
+                  </div>
+                  <div class='item-side'>
+                    <div class="status-text text-success d-flex align-items-center gap-1"><i data-lucide="check-circle" style="width:14px;height:14px;"></i> Completed</div>
+                    <button type='button' class="btn btn-sm btn-outline-primary mt-2">Borrow Again</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- TAB: FINES -->
+          <div id="tab-fines" class="dashboard-tab" style="display:none;">
+            <h2 class="h4 fw-bold mb-4">Fines & Payments</h2>
+            <div class="row g-4">
+              <div class="col-md-5">
+                <article class="clean-card text-center p-5 h-100 d-flex flex-column justify-content-center align-items-center">
+                  <div class="d-inline-flex align-items-center justify-content-center bg-success-subtle text-success rounded-circle mb-3" style="width: 64px; height: 64px;">
+                    <i data-lucide="check" style="width:32px;height:32px;"></i>
+                  </div>
+                  <h3 class="display-5 fw-bold text-dark mb-2">$0.00</h3>
+                  <p class="text-muted mb-0">You have no outstanding fines. Great job!</p>
+                </article>
+              </div>
+              <div class="col-md-7">
+                <article class="clean-card panel h-100">
+                  <div class="panel-head"><h3>Recent Transactions</h3></div>
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
+                    <li class="d-flex justify-content-between align-items-center border-bottom pb-3">
+                      <div>
+                        <strong class="d-block text-dark mb-1">Late Fee: The Great Gatsby</strong>
+                        <small class="text-muted"><i data-lucide="credit-card" style="width:12px;display:inline;margin-right:4px;"></i> Paid with Visa ending in 4242</small>
+                      </div>
+                      <div class="text-end">
+                        <span class="fw-bold text-dark d-block">-$2.50</span>
+                        <small class="text-success">Paid Jan 12</small>
+                      </div>
+                    </li>
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: MESSAGES -->
+          <div id="tab-messages" class="dashboard-tab" style="display:none;">
+            <h2 class="h4 fw-bold mb-4">Messages</h2>
+            <article class="clean-card notif-panel p-4">
+              <ul class="d-flex flex-column gap-4">
+                <li class="border-bottom pb-3">
+                  <div class="d-flex justify-content-between mb-1">
+                    <strong class="d-block text-dark">Library Closure Notice</strong>
+                    <small class="text-muted">May 15, 2025</small>
+                  </div>
+                  <span class="d-block text-muted">The library will be closed on May 26 for Memorial Day. Regular hours will resume on Tuesday, May 27.</span>
+                </li>
+                <li class="border-bottom pb-3">
+                  <div class="d-flex justify-content-between mb-1">
+                    <strong class="d-block text-dark">Upcoming Event Reminder</strong>
+                    <small class="text-muted">May 10, 2025</small>
+                  </div>
+                  <span class="d-block text-muted">Just a reminder that "Author Talk: Local Voices" is coming up on May 18 at 3:00 PM. We look forward to seeing you in the Main Hall!</span>
+                </li>
+                <li>
+                  <div class="d-flex justify-content-between mb-1">
+                    <strong class="d-block text-dark">Hold Available</strong>
+                    <small class="text-muted">May 8, 2025</small>
+                  </div>
+                  <span class="d-block text-muted">Good news! Your requested title "The Midnight Library" is now available for pickup. We will hold it for you until May 15.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- TAB: SETTINGS -->
+          <div id="tab-settings" class="dashboard-tab" style="display:none;">
+            <h2 class="h4 fw-bold mb-4">Account Settings</h2>
+            <article class="clean-card panel p-4 p-md-5">
+              <form id="settings-form">
+                <div class="row g-4 mb-4">
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold text-dark">First Name</label>
+                    <input type="text" class="form-control" value="Sarah">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold text-dark">Last Name</label>
+                    <input type="text" class="form-control" value="Johnson">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label fw-semibold text-dark">Email Address</label>
+                    <input type="email" class="form-control" value="sarah.johnson@email.com">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label fw-semibold text-dark">Preferred Library Branch</label>
+                    <select class="form-control">
+                      <option selected>City Center Main Branch</option>
+                      <option>Northside Community Library</option>
+                      <option>West End Branch</option>
+                    </select>
+                  </div>
+                </div>
+                <h4 class="h5 fw-bold text-dark border-top pt-4 mb-4">Notifications</h4>
+                <div class="form-check form-switch mb-3">
+                  <input class="form-check-input" type="checkbox" id="notif1" checked>
+                  <label class="form-check-label text-muted" for="notif1">Email me when a reserved book is available</label>
+                </div>
+                <div class="form-check form-switch mb-3">
+                  <input class="form-check-input" type="checkbox" id="notif2" checked>
+                  <label class="form-check-label text-muted" for="notif2">Email me 2 days before a book is due</label>
+                </div>
+                <div class="form-check form-switch mb-4">
+                  <input class="form-check-input" type="checkbox" id="notif3">
+                  <label class="form-check-label text-muted" for="notif3">Send me the monthly library newsletter</label>
+                </div>
+                <button type="submit" class="btn btn-primary px-4 py-2 mt-2 shadow-sm fw-bold">Save Changes</button>
+              </form>
+            </article>
+          </div>
+
+        </section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmxc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>

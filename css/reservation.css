@@ -1,0 +1,188 @@
+.reserve-page {
+  background: #eef2f6;
+}
+.top-dark {
+  background: rgba(18, 22, 29, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+}
+.top-dark .brand,
+.top-dark .nav-menu a,
+.top-dark .nav-toggle span {
+  color: #fff;
+}
+.top-dark .brand-mark {
+  background: #fff;
+  color: #1e2128;
+}
+.top-dark .nav-menu a.active,
+.top-dark .nav-menu a:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.account {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+}
+
+.crumb-bar {
+  background: #1e4f96;
+  color: #fff;
+  padding: 0.75rem 0;
+}
+.crumb-bar strong {
+  font-size: clamp(0.92rem, 1.5vw, 1.1rem);
+}
+.res-bg {
+  background:
+    linear-gradient(rgba(15, 37, 74, 0.42), rgba(15, 37, 74, 0.42)),
+    url("../images/hero/library-books.jpg") center/cover;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+}
+.hero-inner {
+  display: flex;
+  justify-content: center;
+}
+.hero-panel {
+  background: #1e4f96;
+  color: #fff;
+  max-width: 940px;
+  width: 100%;
+  padding: 1.45rem 1.6rem;
+  border-radius: 6px;
+}
+.hero-panel h1 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+}
+.hero-panel p {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.page-tabs {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: -1px;
+}
+.tab {
+  border: 0;
+  background: #cfd4db;
+  color: #1b1d20;
+  padding: 0.52rem 1.3rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.98rem;
+}
+.tab.active {
+  background: #eef3fb;
+  border-bottom: 3px solid #4d77b9;
+}
+.top-row-wrap {
+  background: #eceff3;
+  padding: 0.9rem 0;
+  border-top: 1px solid #d8e2ef;
+  border-bottom: 1px solid #d8e2ef;
+}
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.top-row h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+}
+.status-chip {
+  background: #e7eef8;
+  color: #244c87;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.reserve-form,
+.reserve-summary {
+  padding: 1rem;
+  border-radius: 16px;
+  border: 1px solid #d5dfe9;
+  background: #f4f6f8;
+}
+.reserve-form h3,
+.reserve-summary h3 {
+  margin: 0 0 0.55rem;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+.submit-btn {
+  background: #1d5a95;
+}
+.submit-btn:hover {
+  background: #16497b;
+}
+#reserve-message {
+  margin: 0.35rem 0 0;
+  font-weight: 700;
+  color: #1a5a42;
+}
+#reserve-message.success {
+  background: #eaf6ef;
+  border: 1px solid #cce8d7;
+  color: #1d6b49;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+}
+#reserve-message.error {
+  background: #fdeeee;
+  border: 1px solid #efc3c3;
+  color: #a02929;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+}
+.reserve-summary {
+  position: sticky;
+  top: 92px;
+}
+.reserve-summary ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.1rem 0 1rem;
+  display: grid;
+  gap: 0.6rem;
+}
+.reserve-summary li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  border-bottom: 1px solid #dbe2ea;
+  padding-bottom: 0.42rem;
+}
+.reserve-summary li span {
+  color: #5d6b7a;
+  font-size: 0.9rem;
+}
+.summary-note {
+  background: #eef2f8;
+  border: 1px solid #d5deea;
+  border-radius: 12px;
+  padding: 0.75rem;
+}
+.summary-note h4 {
+  margin: 0 0 0.3rem;
+}
+.summary-note p {
+  margin: 0;
+  color: #4f6074;
+}
+
+.tab {
+  padding: 0.5rem 0.9rem;
+}

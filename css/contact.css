@@ -1,0 +1,59 @@
+.page-bg {
+  background: #eef2f6;
+}
+.contact-hero {
+  background:
+    linear-gradient(rgba(15, 37, 74, 0.48), rgba(15, 37, 74, 0.48)),
+    url("../images/hero/library-books.jpg") center/cover;
+  min-height: 230px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #d5deea;
+}
+.contact-hero .hero-panel {
+  background: #1e4f96;
+  color: #fff;
+  max-width: 840px;
+  width: 100%;
+  padding: 1.3rem 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(10, 24, 46, 0.28);
+}
+.contact-hero h1 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+.contact-hero p {
+  margin: 0;
+  color: #e8f0ff;
+  max-width: 64ch;
+}
+
+.contact-form,
+.info-card {
+  padding: 1.2rem;
+  border-radius: 16px;
+  background: #f4f6f8;
+  border: 1px solid #d8e2ef;
+}
+.contact-form h2,
+.info-card h3 {
+  margin: 0.1rem 0 0.75rem;
+}
+
+.contact-side {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.info-card p {
+  margin: 0.35rem 0;
+  color: #4d5f75;
+}
+.info-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: #4d5f75;
+  display: grid;
+  gap: 0.3rem;
+}

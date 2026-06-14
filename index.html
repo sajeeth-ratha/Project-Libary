@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>City Center Public Library | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css?v=14" />
+  <link rel="stylesheet" href="css/homepage.css?v=14" />
+</head>
+<body class="home-a">
+<header class="site-header sticky-top">
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+      <a href="index.html" class="navbar-brand d-flex align-items-center gap-2">
+        <img class="brand-logo" src="images/logo/library-logo.webp" alt="City Center Public Library logo" style="height:40px; width:auto; object-fit:contain;">
+      </a>
+      <button class="navbar-toggler" type="button"  data-bs-target="#nav-menu" aria-controls="nav-menu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav-menu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-medium align-items-center gap-2">
+          <li class="nav-item"><a class="nav-link text-dark" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="catalog.html">Catalog</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="reservation.html">Reservations</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="events.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="contact.html">Contact Us</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-primary rounded-pill px-2 " href="login.html">My Account</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero-a">
+    <div class="hero-mask"></div>
+    <div class="container search-wrap card">
+      <h1>Search your Catalog</h1>
+      <form class="search-row position-relative" action="catalog.html" method="get" style="position: relative;">
+        <input id="hero-search-input" name="q" type="search" placeholder="Enter title, author, keyword or ISBN..." autocomplete="off" />
+        <button class="btn btn-primary" type="submit">Search</button>
+        <div id="search-suggestions" class="list-group position-absolute w-100 shadow-lg" style="top: 100%; left: 0; z-index: 1000; display: none; max-height: 300px; overflow-y: auto; text-align: left; margin-top: 5px; background: white; border-radius: 8px;"></div>
+      </form>
+      <div class="radio-row">
+        <label><input type="radio" name="t" checked/> All items</label>
+        <label><input type="radio" name="t"/> Books</label>
+        <label><input type="radio" name="t"/> E-books</label>
+        <label><input type="radio" name="t"/> Audio</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="section compact">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4">
+          <article class="card quick h-100">
+            <div class="head"><h2>Quick Actions</h2></div>
+        <ul class="quick-actions-list">
+          <li><a href="catalog.html" class="d-flex align-items-center gap-3 text-decoration-none w-100"><i class="bi bi-search text-primary fs-3"></i><div><strong class="text-dark">Search Catalog</strong><span class="text-muted d-block">Find books, e-books and more</span></div></a></li>
+          <li><a href="reservation.html" class="d-flex align-items-center gap-3 text-decoration-none w-100"><i class="bi bi-journal-bookmark-fill text-primary fs-3"></i><div><strong class="text-dark">Reserve a Book</strong><span class="text-muted d-block">Reserve books online</span></div></a></li>
+          <li><a href="events.html" class="d-flex align-items-center gap-3 text-decoration-none w-100"><i class="bi bi-calendar-event-fill text-primary fs-3"></i><div><strong class="text-dark">Reserve an Event Seat</strong><span class="text-muted d-block">Book your seat for events</span></div></a></li>
+          <li><a href="children.html" class="d-flex align-items-center gap-3 text-decoration-none w-100"><i class="bi bi-emoji-smile-fill text-primary fs-3"></i><div><strong class="text-dark">Children's Section</strong><span class="text-muted d-block">Books & resources for kids</span></div></a></li>
+        </ul>
+        <a class="btn btn-primary" href="login.html">View All Services</a>
+          </article>
+        </div>
+
+        <div class="col-lg-8">
+          <article class="card featured h-100">
+            <div class="head d-flex justify-content-between align-items-center mb-4"><h2>Featured Books</h2><a href="catalog.html" class="text-decoration-none fw-semibold">View all</a></div>
+            <div class="row row-cols-2 row-cols-md-4 g-4" id="featured-books-grid">
+              <!-- Dynamically populated by js/home.js -->
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section compact">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-7">
+          <article class="card events-block h-100">
+            <div class="head d-flex justify-content-between align-items-center mb-4"><h2>Upcoming Events</h2><a href="events.html" class="text-decoration-none fw-semibold">View all</a></div>
+        <div class="ev"><div class="date"><span>May</span><strong>24</strong><em>Sun</em></div><img src="images/events/event-networking.webp" alt="Event" style="object-fit: cover;"><div><h3>Community Networking Forum</h3><p>May 24, 6:00 PM - 8:00 PM</p><small>Grand Hall</small></div><a class="btn btn-outline" href="event-details.html?event=Community+Networking+Forum">Reserve Seat</a></div>
+        <div class="ev"><div class="date"><span>May</span><strong>28</strong><em>Thu</em></div><img src="images/events/event-children.webp" alt="Event" style="object-fit: cover;"><div><h3>Children Story Circle</h3><p>May 28, 10:00 AM - 11:30 AM</p><small>Kids Discovery Zone</small></div><a class="btn btn-outline" href="event-details.html?event=Children+Story+Circle">Reserve Seat</a></div>
+        <div class="ev"><div class="date"><span>Jun</span><strong>02</strong><em>Tue</em></div><img src="images/events/event-dinner.webp" alt="Event" style="object-fit: cover;"><div><h3>Library Community Dinner</h3><p>Jun 2, 6:30 PM - 9:00 PM</p><small>Community Lounge</small></div><a class="btn btn-outline" href="event-details.html?event=Library+Community+Dinner">Reserve Seat</a></div>
+          </article>
+        </div>
+        <div class="col-lg-5">
+          <div class="d-flex flex-column gap-4 h-100">
+            <article class="card promo p-4 text-white position-relative overflow-hidden h-100" style="background-color: #111827;"><div class="promo-icon position-absolute opacity-25" style="font-size:8rem; top:-20px; right:-20px;">★</div><h2>Get Your Library Card</h2><p class="text-white-50">Unlock a world of knowledge. Join today and enjoy full access to resources and services.</p><a class="btn btn-light mt-auto align-self-start fw-bold" href="reservation.html">Sign Up Now</a></article>
+            <article class="card announcements"><div class="head d-flex justify-content-between align-items-center mb-4"><h2>Announcements</h2><a href="events.html" class="text-decoration-none fw-semibold">View all</a></div><ul class="list-unstyled mb-0 d-flex flex-column gap-3"><li class="d-flex justify-content-between border-bottom pb-2"><span>New E-books Added</span><b class="text-secondary">&gt;</b></li><li class="d-flex justify-content-between border-bottom pb-2"><span>Library Closed on May 26</span><b class="text-secondary">&gt;</b></li><li class="d-flex justify-content-between pb-1"><span>Summer Reading Program</span><b class="text-secondary">&gt;</b></li></ul></article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section compact mb-5">
+    <div class="container">
+      <div class="card p-4 p-md-5">
+        <div class="row text-center gy-4 stats">
+          <div class="col-12 col-sm-6 col-md-3">
+            <div class="stat-icon mx-auto mb-3 bg-primary-subtle text-primary rounded-3 d-flex align-items-center justify-content-center" style="width:56px; height:56px;"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+            <strong class="d-block fs-2 fw-bold text-dark">50,000+</strong><span class="text-muted fw-medium text-uppercase" style="font-size:0.85rem;">Books & Resources</span>
+          </div>
+          <div class="col-12 col-sm-6 col-md-3">
+            <div class="stat-icon mx-auto mb-3 bg-primary-subtle text-primary rounded-3 d-flex align-items-center justify-content-center" style="width:56px; height:56px;"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <strong class="d-block fs-2 fw-bold text-dark">12,500+</strong><span class="text-muted fw-medium text-uppercase" style="font-size:0.85rem;">Active Members</span>
+          </div>
+          <div class="col-12 col-sm-6 col-md-3">
+            <div class="stat-icon mx-auto mb-3 bg-primary-subtle text-primary rounded-3 d-flex align-items-center justify-content-center" style="width:56px; height:56px;"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg></div>
+            <strong class="d-block fs-2 fw-bold text-dark">250+</strong><span class="text-muted fw-medium text-uppercase" style="font-size:0.85rem;">Events Every Year</span>
+          </div>
+          <div class="col-12 col-sm-6 col-md-3">
+            <div class="stat-icon mx-auto mb-3 bg-primary-subtle text-primary rounded-3 d-flex align-items-center justify-content-center" style="width:56px; height:56px;"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></div>
+            <strong class="d-block fs-2 fw-bold text-dark">20+</strong><span class="text-muted fw-medium text-uppercase" style="font-size:0.85rem;">Digital Databases</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer text-light pt-5 mt-5">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-4 col-md-6 pe-lg-5">
+        <div class="d-flex align-items-center gap-2 mb-4">
+          <img class="brand-logo" src="images/logo/library-logo.webp" alt="City Center Public Library logo" style="height:40px; width:auto; object-fit:contain; filter: brightness(0) invert(1);">
+          <span class="fw-bold fs-5 text-white">City Center Library</span>
+        </div>
+        <p class="text-white-50 mb-4" style="line-height: 1.8;">We are dedicated to inspiring reads and lifelong learning through welcoming spaces, trusted resources, and community connections.</p>
+        <div class="d-flex gap-3">
+          <a href="#" class="social-icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+          <a href="#" class="social-icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+          <a href="#" class="social-icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          <li><a href="catalog.html" class="footer-link">Catalog</a></li>
+          <li><a href="children.html" class="footer-link">Children's Section</a></li>
+          <li><a href="events.html" class="footer-link">Events</a></li>
+          <li><a href="gallery.html" class="footer-link">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <h3 class="footer-heading">Services</h3>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          <li><a href="reservation.html" class="footer-link">Reserve a Book</a></li>
+          <li><a href="login.html" class="footer-link">My Account</a></li>
+          <li><a href="contact.html" class="footer-link">Support</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-12">
+        <h3 class="footer-heading">Stay Updated</h3>
+        <p class="text-white-50 mb-3">Subscribe to our newsletter for the latest book releases, events, and community news.</p>
+        <form class="d-flex align-items-center gap-2" action="#" method="post">
+          <div class="position-relative flex-grow-1">
+            <input type="email" class="form-control footer-glass-input pe-5" placeholder="Email" required style="height: 42px; border-radius: 6px; font-weight: 400; font-size: 0.95rem;">
+            <svg class="position-absolute top-50 translate-middle-y" style="right: 12px; color: rgba(255,255,255,0.4);" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          </div>
+          <button class="btn btn-primary fw-medium border-0 d-flex align-items-center justify-content-center gap-2" type="submit" style="height: 42px; border-radius: 6px; background: #ffffff; color: #0A192F; padding: 0 1.25rem; font-size: 0.95rem; white-space: nowrap;">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom-bar d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <p class="mb-0 text-white-50 small">&copy; 2026 City Center Public Library. All rights reserved.</p>
+      <div class="d-flex gap-4">
+        <a href="#" class="text-white-50 small text-decoration-none" style="transition: color .2s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Privacy Policy</a>
+        <a href="#" class="text-white-50 small text-decoration-none" style="transition: color .2s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmxc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
+<script src="js/search.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
